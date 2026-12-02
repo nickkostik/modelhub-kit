@@ -9,16 +9,16 @@ manage require Node 22 or newer.
 
 ## Choose a release
 
-Download the platform bundle from the [v0.2.5 release](https://github.com/nickkostik/modelhub-kit/releases/tag/v0.2.5) and compare its SHA-256 with `SHA256SUMS` from the same release before extracting it. Choose `linux-x64`, `linux-arm64`, `macos-x64` (Intel), `macos-arm64` (Apple Silicon), or `windows-x64`. The Linux bundles use glibc. The wrapper verifies the executable checksum before starting it. Rust verifies the platform, exact payload, and current installation receipt before applying changes.
+Download the platform bundle from the [v0.2.6 release](https://github.com/nickkostik/modelhub-kit/releases/tag/v0.2.6) and compare its SHA-256 with `SHA256SUMS` from the same release before extracting it. Choose `linux-x64`, `linux-arm64`, `macos-x64` (Intel), `macos-arm64` (Apple Silicon), or `windows-x64`. The Linux bundles use glibc. The wrapper verifies the executable checksum before starting it. Rust verifies the platform, exact payload, and current installation receipt before applying changes.
 
-For a source install, download the [v0.2.5 source ZIP](https://github.com/nickkostik/modelhub-kit/archive/refs/tags/v0.2.5.zip) or clone the tag.
+For a source install, download the [v0.2.6 source ZIP](https://github.com/nickkostik/modelhub-kit/archive/refs/tags/v0.2.6.zip) or clone the tag.
 
 ```sh
-git clone --branch v0.2.5 --depth 1 https://github.com/nickkostik/modelhub-kit.git modelhub-kit-v0.2.5
-cd modelhub-kit-v0.2.5
+git clone --branch v0.2.6 --depth 1 https://github.com/nickkostik/modelhub-kit.git modelhub-kit-v0.2.6
+cd modelhub-kit-v0.2.6
 ```
 
-The same Git commands work in PowerShell with `Set-Location modelhub-kit-v0.2.5`. Git is optional when using a downloaded archive. A source install uses Python and retains a previously verified catalog engine if present. Bundles contain ModelHub Kit's own code and catalog engine.
+The same Git commands work in PowerShell with `Set-Location modelhub-kit-v0.2.6`. Git is optional when using a downloaded archive. A source install uses Python and retains a previously verified catalog engine if present. Bundles contain ModelHub Kit's own code and catalog engine.
 
 From a downloaded or cloned copy of this project:
 
@@ -67,7 +67,7 @@ To package a release, build a clean checkout of the published source with its lo
 ```sh
 commit=$(git rev-parse HEAD)
 target=$(rustc -vV | sed -n 's/^host: //p')
-MODELHUB_KIT_BUILD_ID="modelhub-kit-catalog-v0.2.5+$commit:$target" \
+MODELHUB_KIT_BUILD_ID="modelhub-kit-catalog-v0.2.6+$commit:$target" \
   cargo build --locked --release --manifest-path native/Cargo.toml --target "$target"
 python3 scripts/package-native-release.py --ref "$commit" --target "$target" \
   --binary "native/target/$target/release/modelhub-kit-catalog" --output "$bundle_directory"
