@@ -123,6 +123,11 @@ modelhub-kit register-acp --client paseo --apply
 modelhub-kit export-acp
 ```
 
+`export-acp` exports literal definitions to the Kit state directory under the
+existing application and writer locks. It starts no agents and resolves no
+environment values. Installed bundles use Rust, with the Python compatibility
+adapter retained for source installations and noncanonical configuration forms.
+
 MCP also supports Qwen Code, Copilot, Devin CLI and Muse Code. Model projection
 and ACP consumer support are documented separately in [Native integrations](INTEGRATIONS.md).
 Inspect the default plan before applying it. Unrelated settings, disabled

@@ -4,6 +4,7 @@ import json
 import pathlib
 import re
 import shutil
+import stat
 import sys
 from .core import GuardError, protected, run
 
@@ -172,17 +173,21 @@ def allocated_bytes(root):
         raise error
 
     total, seen = 0, set()
-    for base, directories, files in os.walk(root, followlinks=False, onerror=unavailable):
-        directories[:] = [n for n in directories if not (pathlib.Path(base) / n).is_symlink()]
+    # os.walk already excludes directory symlinks from recursion. Reuse each
+    # file's one lstat snapshot instead of querying its symlink status again.
+    for base, _, files in os.walk(root, followlinks=False, onerror=unavailable):
         for name in files:
-            path = pathlib.Path(base) / name
-            info = path.lstat()
-            if path.is_symlink():
+            info = (pathlib.Path(base) / name).lstat()
+            if stat.S_ISLNK(info.st_mode):
                 continue
-            key = info.st_dev, info.st_ino
-            if key in seen:
-                continue
-            seen.add(key)
+            # Ordinary cache files need no retained inode tuple. Keep observed
+            # hard links deduplicated even if their link count later drops.
+            if info.st_nlink > 1 or seen:
+                key = info.st_dev, info.st_ino
+                if key in seen:
+                    continue
+                if info.st_nlink > 1:
+                    seen.add(key)
             total += getattr(info, 'st_blocks', (info.st_size + 511) // 512) * 512
     return total
 

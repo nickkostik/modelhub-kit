@@ -1,6 +1,6 @@
 # ModelHub Kit
 
-Lightweight maintenance for coding CLIs, model catalogs, and native MCP/ACP configuration across Linux, macOS, and Windows. The platform bundle installs with Rust and runs `init`, `sync`, and `limits` directly. Tool updates, scheduling, fleet delivery, and integration adapters use Python 3.11+ and its standard library.
+Lightweight maintenance for coding CLIs, model catalogs, and native MCP/ACP configuration across Linux, macOS, and Windows. The platform bundle installs with Rust and runs `init`, `sync`, `limits`, and `export-acp` directly. Tool updates, scheduling, fleet delivery, and integration adapters use Python 3.11+ and its standard library.
 
 ## Install
 
@@ -63,6 +63,9 @@ modelhub-kit export-acp
 modelhub-kit cache
 modelhub-kit maintain
 ```
+
+`export-acp` writes the commands, arguments, and environment variable names you
+configured to `acp-agents.json`. Exporting works with the agents stopped.
 
 Automatic native configuration is opt-in through `integrations`, for example `{"opencode":{"mcp":true,"models":true},"paseo":{"acp":true}}`. Daily maintenance refreshes catalogs before applying those surfaces, preserving custom changes and queueing active clients. The default integration map is empty.
 

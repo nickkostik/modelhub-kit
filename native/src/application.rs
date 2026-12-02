@@ -231,7 +231,7 @@ pub fn cli(arguments: &[OsString]) -> Result<u8> {
     }
     if arguments.is_empty() || arguments == ["--help"] || arguments == ["-h"] {
         println!(
-            "ModelHub Kit\n\nmodelhub-kit [--config PATH] <init|sync|limits>\n\nCompatibility commands use Python 3.11+.\n  doctor update maintain integrate project register-acp export-acp cache fleet schedule uninstall"
+            "ModelHub Kit\n\nmodelhub-kit [--config PATH] <init|sync|limits|export-acp>\n\nCompatibility commands use Python 3.11+.\n  doctor update maintain integrate project register-acp cache fleet schedule uninstall"
         );
         return Ok(0);
     }
@@ -254,7 +254,8 @@ pub fn cli(arguments: &[OsString]) -> Result<u8> {
         }
     }
     let command = parts.next().and_then(|value| value.to_str());
-    if !matches!(command, Some("init" | "sync" | "limits")) || parts.next().is_some() {
+    if !matches!(command, Some("init" | "sync" | "limits" | "export-acp")) || parts.next().is_some()
+    {
         return crate::compat::run(&places.app, arguments);
     }
     let _lease = files::lock(&places.base.join(".application.lock"), true)?;
@@ -277,6 +278,13 @@ pub fn cli(arguments: &[OsString]) -> Result<u8> {
         }
         Some("sync") => reconcile(&path, &places.state, Operation::Sync)?,
         Some("limits") => reconcile(&path, &places.state, Operation::Limits)?,
+        Some("export-acp") => {
+            let Some(prepared) = crate::acp::prepare(&path, &places.state)? else {
+                drop(_lease);
+                return crate::compat::run(&places.app, arguments);
+            };
+            (crate::acp::export(prepared, &places.state)?, 0)
+        }
         _ => unreachable!(),
     };
     println!("{result}");

@@ -61,7 +61,7 @@ pub(crate) fn safe_id(value: &str, max: usize) -> bool {
         && bytes.all(|c| allowed(c) || matches!(c, b'_' | b'-'))
 }
 
-fn environment_name(value: &str) -> bool {
+pub(crate) fn environment_name(value: &str) -> bool {
     let mut bytes = value.bytes();
     value.len() <= 128
         && bytes.next().is_some_and(|c| c.is_ascii_uppercase())

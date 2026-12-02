@@ -178,12 +178,11 @@ fn selected_node(old: Option<&Snapshot>) -> String {
     {
         return value.to_owned();
     }
-    if !cfg!(windows) {
-        if let Some(home) = env::home_dir() {
-            let local = home.join(".local/bin");
-            if local.join("node").is_file() {
-                return serde_json::to_string(&local.to_string_lossy()).unwrap();
-            }
+    #[cfg(not(windows))]
+    if let Some(home) = env::home_dir() {
+        let local = home.join(".local/bin");
+        if local.join("node").is_file() {
+            return serde_json::to_string(&local.to_string_lossy()).unwrap();
         }
     }
     "None".to_owned()
